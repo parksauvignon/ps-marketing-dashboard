@@ -229,8 +229,8 @@ td,th,.num,.kpi-v,.v,.val,.mv,.big,.price{font-variant-numeric:tabular-nums}
   background:
     linear-gradient(to right,var(--cream-2) 40%,rgba(239,236,230,0)) left center/32px 100% no-repeat local,
     linear-gradient(to left,var(--cream-2) 40%,rgba(239,236,230,0)) right center/32px 100% no-repeat local,
-    radial-gradient(farthest-side at 0 50%,rgba(49,55,70,.28),rgba(49,55,70,0)) left center/12px 100% no-repeat scroll,
-    radial-gradient(farthest-side at 100% 50%,rgba(49,55,70,.28),rgba(49,55,70,0)) right center/12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 0 50%,rgba(49,55,70,.5),rgba(49,55,70,0)) left center/16px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%,rgba(49,55,70,.5),rgba(49,55,70,0)) right center/16px 100% no-repeat scroll,
     var(--cream-2)}
 .tabs::-webkit-scrollbar{display:none}
 .tab{font:inherit;font-size:var(--fs-sm);font-weight:500;color:var(--gray);background:none;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;white-space:nowrap;line-height:1.2;transition:background .16s var(--ease),color .16s var(--ease)}
@@ -361,3 +361,17 @@ th{font-size:var(--fs-xs);font-weight:600;color:var(--gray);text-align:left}
 
 /* 01.12.2026: canvas до ліниво відкладеної ініціалізації Chart.js має розмір за замовчуванням 300×150 і на 375px виходив за картку (горизонтальний скрол сторінки). */
 canvas{max-width:100%}
+
+/* Розгортувані пояснення: «Як рахується» під блоком і глосарій «Як рахуємо показники» внизу сторінки (01.12.2026) */
+details.how,details.gloss{margin-top:12px;border:1px solid var(--line);border-radius:var(--r-s,10px);background:var(--white)}
+details.gloss{margin-top:40px}
+details.how>summary,details.gloss>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:11px 16px;font-size:var(--fs-sm);font-weight:500;color:var(--navy)}
+details.how>summary::-webkit-details-marker,details.gloss>summary::-webkit-details-marker{display:none}
+details.how>summary::before,details.gloss>summary::before{content:"";width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(-45deg);transition:transform .15s var(--ease);flex:0 0 auto}
+details[open].how>summary::before,details[open].gloss>summary::before{transform:rotate(45deg)}
+details.how>summary:focus-visible,details.gloss>summary:focus-visible{outline:2px solid var(--navy);outline-offset:2px;border-radius:8px}
+.how-b{padding:0 16px 12px;font-size:var(--fs-sm);color:var(--gray);line-height:1.55}.how-b p{margin:0 0 8px}.how-b b{color:var(--navy)}
+details.gloss dl{margin:0;padding:2px 16px 14px;display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr);gap:8px 18px;font-size:var(--fs-sm);line-height:1.55}
+details.gloss dt{font-weight:600;color:var(--navy)}details.gloss dd{margin:0;color:var(--gray)}details.gloss dd b{color:var(--navy)}
+@media (max-width:560px){details.gloss dl{grid-template-columns:1fr;gap:2px}details.gloss dd{margin-bottom:8px}}
+@media print{details.gloss,details.how{display:none}}
