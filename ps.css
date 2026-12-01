@@ -30,9 +30,9 @@
   --white:#fff;
 
   /* ── Семантика ── */
-  --good:#5E7A2E; --good-t:#E9F0DC;
-  --bad:#B4432F;  --bad-t:#F8E4DF;
-  --warn:#9A6B00; --warn-t:#FBF0CF;
+  --good:#4A6322; --good-t:#E9F0DC;   /* 5,8:1 на своєму тлі (AA) */
+  --bad:#A23B28;  --bad-t:#F8E4DF;   /* 5,4:1 */
+  --warn:#7A5400; --warn-t:#FBF0CF;   /* 6,0:1 */
   --ps:var(--olive);        /* ПС у всіх графіках — олива */
   --mkt:var(--gray-3);      /* ринок / конкуренти — нейтральний сірий */
 
@@ -46,8 +46,10 @@
   --sh-3:0 4px 8px rgba(49,55,70,.05),0 24px 48px -12px rgba(49,55,70,.18);
 
   /* ── Типографіка: фіксована шкала для продуктового UI ── */
+  /* Одна шкала на всі сторінки (01.12.2026): текст 12/13/15/17, заголовки h3 17 → h2 21 → h1 26,
+     числа: дрібні 22, показники 30, «великі» 44. Локальні px у генераторах — лише через ці токени. */
   --fs-xs:12px; --fs-sm:13px; --fs-body:15px; --fs-md:17px;
-  --fs-h3:17px; --fs-h2:22px; --fs-h1:28px; --fs-num:30px; --fs-lead:16px;
+  --fs-h3:17px; --fs-h2:21px; --fs-h1:26px; --fs-num-s:22px; --fs-num:30px; --fs-display:44px; --fs-lead:16px;
   --tr-h1:-.022em; --tr-head:-.014em; --tr-num:-.02em; --tr-caps:.08em;
   --lh-h1:1.15; --lh-head:1.3; --lh-body:1.55; --lh-tight:1.4;
 
@@ -94,7 +96,7 @@ td,th,.num,.kpi-v,.v,.val,.mv,.big,.price{font-variant-numeric:tabular-nums}
 .side-logo img{display:block;width:150px;height:auto}
 .side-cap{font-size:var(--fs-xs);color:#A3A8B6;padding:10px 10px 0;letter-spacing:.01em}
 .side-nav{margin-top:22px;display:flex;flex-direction:column;gap:18px}
-.nv-gt{font-size:11px;font-weight:600;letter-spacing:var(--tr-caps);text-transform:uppercase;color:#8E94A4;padding:0 10px 6px}
+.nv-gt{font-size:var(--fs-xs);font-weight:600;letter-spacing:var(--tr-caps);text-transform:uppercase;color:#A3A8B6;padding:0 10px 6px}
 .nv{
   display:flex;align-items:center;gap:11px;
   padding:9px 10px;border-radius:9px;margin:1px 0;
@@ -107,7 +109,7 @@ td,th,.num,.kpi-v,.v,.val,.mv,.big,.price{font-variant-numeric:tabular-nums}
 .nv.on{background:rgba(255,255,255,.09);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .nv.on .ic{color:var(--yellow)}
 .nv:focus-visible{outline-color:var(--yellow)}
-.side-ft{margin-top:auto;padding:18px 10px 0;font-size:var(--fs-xs);color:#8E94A4;border-top:1px solid rgba(255,255,255,.07)}
+.side-ft{margin-top:auto;padding:18px 10px 0;font-size:var(--fs-xs);color:#A3A8B6;border-top:1px solid rgba(255,255,255,.07)}
 
 .main{min-width:0;display:flex;flex-direction:column}
 .top{
@@ -119,7 +121,7 @@ td,th,.num,.kpi-v,.v,.val,.mv,.big,.price{font-variant-numeric:tabular-nums}
   border-bottom:1px solid var(--line);
 }
 .top-t{min-width:0}
-.top-h{margin:0;font-size:19px;font-weight:500;letter-spacing:var(--tr-head);line-height:1.25}
+.top-h{margin:0;font-size:var(--fs-h1);font-weight:500;letter-spacing:var(--tr-h1);line-height:1.15;text-wrap:balance}
 .top-sub{margin:1px 0 0;font-size:var(--fs-sm);color:var(--gray);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top-r{margin-left:auto;display:flex;align-items:center;gap:10px;flex:0 0 auto}
 .burger{display:none;background:none;border:0;padding:8px;margin:-8px 0 -8px -8px;color:var(--navy);cursor:pointer;border-radius:8px}
@@ -127,26 +129,32 @@ td,th,.num,.kpi-v,.v,.val,.mv,.big,.price{font-variant-numeric:tabular-nums}
 
 @media (max-width:1023px){
   .app{grid-template-columns:minmax(0,1fr)}
-  .side{position:fixed;left:0;top:0;bottom:0;width:272px;z-index:50;transform:translateX(-100%);transition:transform .26s var(--ease);box-shadow:var(--sh-3)}
-  .side.open{transform:none}
+  /* закрите меню прибране з табуляції й дерева доступності (visibility + inert у ui.py) */
+  .side{position:fixed;left:0;top:0;bottom:0;width:272px;z-index:50;transform:translateX(-100%);visibility:hidden;transition:transform .26s var(--ease),visibility 0s linear .26s;box-shadow:var(--sh-3)}
+  .side.open{transform:none;visibility:visible;transition:transform .26s var(--ease),visibility 0s}
   .burger{display:inline-flex}
   .top{padding:10px 16px;min-height:60px;gap:10px}
   .top-sub{display:none}
+  .top-h{font-size:20px}
+  :root{--fs-h2:19px;--fs-h3:16px}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:0s!important;animation-duration:0s!important}}
 
 /* ── Контент сторінки ─────────────────────────────────────── */
 .pg{width:100%;max-width:1320px;padding:28px 40px 72px;margin:0}
 @media (max-width:1023px){.pg{padding:20px 16px 56px}}
-.lede{font-size:var(--fs-lead);color:var(--gray);max-width:76ch;margin:0 0 24px;text-wrap:pretty}
+/* вступ і описи секцій — на всю ширину контейнера (порожня половина блоку = дефект); довгий текст — колонками */
+.lede{font-size:var(--fs-lead);color:var(--gray);max-width:none;margin:0 0 24px;text-wrap:pretty}
 .lede b{color:var(--navy)}
 
 /* Секція: більше простору над заголовком, ніж під ним */
 .sec{margin-top:52px}
 .sec:first-child{margin-top:0}
 .sec-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:16px}
-.sec-h h2{margin:0;font-size:var(--fs-h2);font-weight:500;letter-spacing:var(--tr-head);line-height:var(--lh-head)}
-.sec-h p,.sec-d{margin:4px 0 0;color:var(--gray);font-size:var(--fs-body);max-width:80ch;text-wrap:pretty}
+.sec-h h2{margin:0;font-size:var(--fs-h2);font-weight:500;letter-spacing:var(--tr-head);line-height:var(--lh-head);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+/* номер розділу (кроки сторінки: 1 → 2 → 3) */
+.sec-n{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--navy);color:#fff;font-size:var(--fs-sm);font-weight:600;flex:0 0 auto;letter-spacing:0}
+.sec-h p,.sec-d{margin:4px 0 0;color:var(--gray);font-size:var(--fs-body);max-width:none;text-wrap:pretty}
 .sec-h .sec-r{margin-left:auto}
 .sec-tt{flex:1 1 420px;min-width:0}
 
@@ -193,12 +201,12 @@ td,th,.num,.kpi-v,.v,.val,.mv,.big,.price{font-variant-numeric:tabular-nums}
 .delta.good{background:var(--good-t);color:var(--good)}
 .delta.bad{background:var(--bad-t);color:var(--bad)}
 .delta.flat{background:var(--cream-2);color:var(--gray)}
-.badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;letter-spacing:.02em;line-height:1.5;border-radius:999px;padding:2px 9px;background:var(--cream-2);color:var(--navy);white-space:nowrap}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-xs);font-weight:600;letter-spacing:.02em;line-height:1.5;border-radius:999px;padding:2px 9px;background:var(--cream-2);color:var(--navy);white-space:nowrap}
 .badge.ok{background:var(--good-t);color:var(--good)}
 .badge.bad{background:var(--bad-t);color:var(--bad)}
 .badge.warn{background:var(--warn-t);color:var(--warn)}
 .badge.new{background:var(--yellow);color:var(--navy);border-radius:0}
-.badge.ps{background:var(--olive);color:#fff}
+.badge.ps{background:var(--olive-d);color:#fff}   /* білий на оливі #999F4F — 2,8:1, тому темна олива (5,3:1) */
 .badge.dark{background:var(--navy);color:#fff}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;flex:0 0 auto}
 
@@ -216,10 +224,18 @@ td,th,.num,.kpi-v,.v,.val,.mv,.big,.price{font-variant-numeric:tabular-nums}
 .chip.on .n,.chip[aria-pressed="true"] .n{color:#C3C7D1}
 
 /* Вкладки (сегментований перемикач) */
-.tabs{display:inline-flex;gap:2px;background:var(--cream-2);border-radius:11px;padding:3px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tabs{display:inline-flex;gap:2px;border-radius:11px;padding:3px;max-width:100%;overflow-x:auto;scrollbar-width:none;
+  /* «прокрутні тіні»: з'являються лише з боку, де ще є вкладки (background-attachment local/scroll) */
+  background:
+    linear-gradient(to right,var(--cream-2) 40%,rgba(239,236,230,0)) left center/32px 100% no-repeat local,
+    linear-gradient(to left,var(--cream-2) 40%,rgba(239,236,230,0)) right center/32px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%,rgba(49,55,70,.28),rgba(49,55,70,0)) left center/12px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%,rgba(49,55,70,.28),rgba(49,55,70,0)) right center/12px 100% no-repeat scroll,
+    var(--cream-2)}
 .tabs::-webkit-scrollbar{display:none}
 .tab{font:inherit;font-size:var(--fs-sm);font-weight:500;color:var(--gray);background:none;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;white-space:nowrap;line-height:1.2;transition:background .16s var(--ease),color .16s var(--ease)}
 .tab:hover{color:var(--navy)}
+.tab[aria-pressed="true"]{background:var(--white);color:var(--navy);box-shadow:var(--sh-1)}
 .tab[aria-selected="true"],.tab.on{background:var(--white);color:var(--navy);box-shadow:var(--sh-1)}
 .tabpanel[hidden]{display:none}
 
@@ -272,13 +288,21 @@ table.tbl{border-collapse:separate;border-spacing:0;width:100%;font-size:var(--f
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--mkt)}
 
 /* Факт / гіпотеза */
-.fact,.hyp{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:4px}
+.fact,.hyp{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-xs);font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:4px}
 .fact{background:var(--good-t);color:var(--good)}
 .hyp{background:var(--warn-t);color:var(--warn)}
 
 .note,.muted{color:var(--gray);font-size:var(--fs-sm)}
 .src{color:var(--gray);font-size:var(--fs-xs);line-height:1.55;margin-top:12px}
 .empty{padding:28px;text-align:center;color:var(--gray);border:1px dashed var(--line-2);border-radius:var(--r);background:rgba(255,255,255,.5)}
+/* «немає даних»: явна плашка замість нуля (нуль — це значення, відсутність — ні) */
+.nodata{display:flex;gap:12px;align-items:flex-start;background:var(--cream-2);border:1px dashed var(--line-2);border-radius:var(--r-s);padding:14px 18px;font-size:var(--fs-sm);line-height:1.5;color:var(--navy)}
+.nodata b:first-child{flex:0 0 auto}
+.na{color:var(--gray);font-weight:500}
+/* дата актуальності джерела; стара (>45 дн.) — з попередженням */
+.fresh{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:var(--fs-xs);font-weight:500;color:var(--gray);background:var(--cream-2);border-radius:999px;padding:3px 10px;line-height:1.5}
+.fresh b{font-weight:600;color:var(--warn);background:var(--warn-t);border-radius:999px;padding:0 8px;margin-right:-6px}
+.fresh.old{background:var(--warn-t);color:var(--navy)}
 .pgft{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:var(--fs-xs);color:var(--gray);line-height:1.6}
 
 /* Анімація появи контенту при зміні вкладки/місяця — один рух на всю систему */
@@ -334,3 +358,6 @@ th{font-size:var(--fs-xs);font-weight:600;color:var(--gray);text-align:left}
   .panel,.card,.kpi,.tk,.tblw{box-shadow:none}
   .pg{padding:0;max-width:none}
 }
+
+/* 01.12.2026: canvas до ліниво відкладеної ініціалізації Chart.js має розмір за замовчуванням 300×150 і на 375px виходив за картку (горизонтальний скрол сторінки). */
+canvas{max-width:100%}
