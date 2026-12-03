@@ -87,29 +87,31 @@ td,th,.num,.kpi-v,.v,.val,.mv,.big,.price{font-variant-numeric:tabular-nums}
 .app{display:grid;grid-template-columns:var(--side-w) minmax(0,1fr);min-height:100vh}
 .side{
   position:sticky;top:0;height:100vh;overflow-y:auto;
-  background:var(--navy);color:#E9EAEE;
+  /* 03.12.2026: фірмовий зелений замість графіту (запит користувача). Білий текст на #999F4F = 2,8:1 (не AA),
+     тому текст темний: --side-ink 5,0:1, --side-ink-2 (іконки, межі) 4,2:1 ≥ 3:1 для графіки */
+  --side-ink:#262B37;--side-ink-2:#313746;
+  background:var(--olive);color:var(--side-ink);
   display:flex;flex-direction:column;padding:22px 14px 18px;
-  /* великі листки паттерну — тільки в нижньому куті, 10% як у брендбуку */
-  background-image:radial-gradient(120% 60% at 0% 100%,rgba(153,159,79,.16),transparent 60%);
+  background-image:radial-gradient(120% 60% at 0% 100%,rgba(255,255,255,.14),transparent 60%);
 }
 .side-logo{display:block;padding:2px 10px 0}
 .side-logo img{display:block;width:150px;height:auto}
-.side-cap{font-size:var(--fs-xs);color:#A3A8B6;padding:10px 10px 0;letter-spacing:.01em}
+.side-cap{font-size:var(--fs-xs);color:var(--side-ink);padding:10px 10px 0;letter-spacing:.01em}
 .side-nav{margin-top:22px;display:flex;flex-direction:column;gap:18px}
-.nv-gt{font-size:var(--fs-xs);font-weight:600;letter-spacing:var(--tr-caps);text-transform:uppercase;color:#A3A8B6;padding:0 10px 6px}
+.nv-gt{font-size:var(--fs-xs);font-weight:600;letter-spacing:var(--tr-caps);text-transform:uppercase;color:var(--side-ink);padding:0 10px 6px}
 .nv{
   display:flex;align-items:center;gap:11px;
   padding:9px 10px;border-radius:9px;margin:1px 0;
-  color:#D5D8DF;text-decoration:none;font-size:14.5px;font-weight:500;line-height:1.2;
+  color:var(--side-ink);text-decoration:none;font-size:14.5px;font-weight:500;line-height:1.2;
   transition:background .18s var(--ease),color .18s var(--ease);
 }
-.nv .ic{flex:0 0 auto;color:#8E94A4;transition:color .18s var(--ease)}
-.nv:hover{background:rgba(255,255,255,.06);color:#fff}
-.nv:hover .ic{color:#C9CDD6}
-.nv.on{background:rgba(255,255,255,.09);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
-.nv.on .ic{color:var(--yellow)}
-.nv:focus-visible{outline-color:var(--yellow)}
-.side-ft{margin-top:auto;padding:18px 10px 0;font-size:var(--fs-xs);color:#A3A8B6;border-top:1px solid rgba(255,255,255,.07)}
+.nv .ic{flex:0 0 auto;color:var(--side-ink-2);transition:color .18s var(--ease)}
+.nv:hover{background:rgba(255,255,255,.16);color:#1E222C}
+.nv:hover .ic{color:#1E222C}
+.nv.on{background:rgba(255,255,255,.28);color:#1E222C;font-weight:600;box-shadow:inset 3px 0 0 #1E222C}
+.nv.on .ic{color:#1E222C}
+.nv:focus-visible{outline-color:#1E222C}
+.side-ft{margin-top:auto;padding:18px 10px 0;font-size:var(--fs-xs);color:var(--side-ink);border-top:1px solid rgba(38,43,55,.18)}
 
 .main{min-width:0;display:flex;flex-direction:column}
 .top{
