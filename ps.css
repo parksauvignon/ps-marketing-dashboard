@@ -87,9 +87,9 @@ td,th,.num,.kpi-v,.v,.val,.mv,.big,.price{font-variant-numeric:tabular-nums}
 .app{display:grid;grid-template-columns:var(--side-w) minmax(0,1fr);min-height:100vh}
 .side{
   position:sticky;top:0;height:100vh;overflow-y:auto;
-  /* 03.12.2026: фірмовий зелений замість графіту (запит користувача). Білий текст на #999F4F = 2,8:1 (не AA),
-     тому текст темний: --side-ink 5,0:1, --side-ink-2 (іконки, межі) 4,2:1 ≥ 3:1 для графіки */
-  --side-ink:#262B37;--side-ink-2:#313746;
+  /* 03.12.2026: фірмовий зелений замість графіту; текст і іконки білі — рішення користувача
+     (свідомо: білий на #999F4F = 2,8:1, нижче AA 4,5:1; темний варіант відхилено) */
+  --side-ink:#fff;--side-ink-2:#fff;
   background:var(--olive);color:var(--side-ink);
   display:flex;flex-direction:column;padding:22px 14px 18px;
   background-image:radial-gradient(120% 60% at 0% 100%,rgba(255,255,255,.14),transparent 60%);
@@ -106,12 +106,12 @@ td,th,.num,.kpi-v,.v,.val,.mv,.big,.price{font-variant-numeric:tabular-nums}
   transition:background .18s var(--ease),color .18s var(--ease);
 }
 .nv .ic{flex:0 0 auto;color:var(--side-ink-2);transition:color .18s var(--ease)}
-.nv:hover{background:rgba(255,255,255,.16);color:#1E222C}
-.nv:hover .ic{color:#1E222C}
-.nv.on{background:rgba(255,255,255,.28);color:#1E222C;font-weight:600;box-shadow:inset 3px 0 0 #1E222C}
-.nv.on .ic{color:#1E222C}
+.nv:hover{background:rgba(38,43,55,.10);color:#fff}
+.nv:hover .ic{color:#fff}
+.nv.on{background:rgba(38,43,55,.20);color:#fff;font-weight:600;box-shadow:inset 3px 0 0 #fff}
+.nv.on .ic{color:#fff}
 .nv:focus-visible{outline-color:#1E222C}
-.side-ft{margin-top:auto;padding:18px 10px 0;font-size:var(--fs-xs);color:var(--side-ink);border-top:1px solid rgba(38,43,55,.18)}
+.side-ft{margin-top:auto;padding:18px 10px 0;font-size:var(--fs-xs);color:var(--side-ink);border-top:1px solid rgba(255,255,255,.28)}
 
 .main{min-width:0;display:flex;flex-direction:column}
 .top{
